@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>VK Avatar via Community Token</title>
+</head>
+<body>
+  <pre id="output">Загрузка...</pre>
+
+  <script>
+    const GROUP_ID = 242679266;
+    const COMMUNITY_TOKEN = 'vk1.a.Hy-VozMKAehDOk4fiZVRpkpATkXK_c5-yu3bZanZr_dJv-dbK5qKoYJ_u-nMVz13cmgUQiyjukT-6XENHcOeUV64Ra5zmVMVePGoLbN9NDiqFZQASfqRNvBFDFMonVWZW41GRkJYWHD0mXIrYfCSi2AlVkGzSGroKaIWkSgb51d4dPOxAEhQsr-RVG_RNfDMG8BxfwKgQ7V32jN-19He1w';
+    const USER_ID = 1025790752; // 替换为你要查询的用户 ID
+
+    const url = `https://api.vk.com/method/users.get?user_ids=${USER_ID}&fields=photo_200&access_token=${COMMUNITY_TOKEN}&v=5.131`;
+
+    fetch(url)
+      .then(res => res.json())
+      .then(json => {
+        if (json.error) {
+          document.getElementById('output').textContent =
+            `Ошибка ${json.error.error_code}: ${json.error.error_msg}`;
+          return;
+        }
+        const user = json.response[0];
+        document.getElementById('output').textContent =
+          `Аватар: ${user.photo_200 || 'не найден'}`;
+      })
+      .catch(err => {
+        document.getElementById('output').textContent = 'Ошибка запроса: ' + err;
+      });
+  </script>
+</body>
+</html>
