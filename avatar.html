@@ -2,17 +2,16 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>VK Avatar via Community Token</title>
+  <title>VK Avatar via Service Token</title>
 </head>
 <body>
   <pre id="output">Загрузка...</pre>
 
   <script>
-    const GROUP_ID = 242679266;
-    const COMMUNITY_TOKEN = 'vk1.a.Hy-VozMKAehDOk4fiZVRpkpATkXK_c5-yu3bZanZr_dJv-dbK5qKoYJ_u-nMVz13cmgUQiyjukT-6XENHcOeUV64Ra5zmVMVePGoLbN9NDiqFZQASfqRNvBFDFMonVWZW41GRkJYWHD0mXIrYfCSi2AlVkGzSGroKaIWkSgb51d4dPOxAEhQsr-RVG_RNfDMG8BxfwKgQ7V32jN-19He1w';
-    const USER_ID = 1025790752; // 替换为你要查询的用户 ID
+    const SERVICE_TOKEN = 'ee758623ee758623ee75862379ed32d385eee75ee7586238546537a7c906a9afec2690e';
+    const USER_ID = 1; // 替换为你要查询的用户 ID
 
-    const url = `https://api.vk.com/method/users.get?user_ids=${USER_ID}&fields=photo_200&access_token=${COMMUNITY_TOKEN}&v=5.131`;
+    const url = `https://api.vk.com/method/users.get?user_ids=${USER_ID}&fields=photo_200&access_token=${SERVICE_TOKEN}&v=5.131`;
 
     fetch(url)
       .then(res => res.json())
